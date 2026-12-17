@@ -1,0 +1,30 @@
+name: Bug report / 버그 신고
+description: Something does not work as it should. / 제대로 동작하지 않는 것이 있어요.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 무슨 일이 있었나요?
+      description: What you did, what you saw, and what you expected. / 무엇을 했고, 무엇을 보았고, 무엇을 기대했는지 적어 주세요.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cubling version / 버전
+      description: Press "정보" in the settings window. / 설정 창의 "정보"를 누르면 나옵니다.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and monitors / Windows 버전과 모니터
+      placeholder: Windows 11 25H2, 2 monitors, 2560x1440 at 100%
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / 로그
+      description: The last lines of %LOCALAPPDATA%\Cubling\log.txt, if they help. Remove your user name or anything private first. / 도움이 되면 로그의 마지막 몇 줄을 붙여 주세요. 사용자 이름이나 개인정보는 먼저 지워 주세요.
+      render: text

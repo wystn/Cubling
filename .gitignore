@@ -1,0 +1,12 @@
+# Build output
+bin/
+obj/
+web/dist/
+installer/out/
+node_modules/
+
+# Editors
+.idea/
+.vs/
+.vscode/
+*.user

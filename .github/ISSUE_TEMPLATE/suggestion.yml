@@ -1,0 +1,11 @@
+name: Suggestion / 제안
+description: An idea for the character or the app. / 캐릭터나 앱에 바라는 점이 있어요.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / 제안 내용
+      description: What you would like, and when it would be useful. / 무엇이 있으면 좋은지, 언제 쓸모가 있는지 적어 주세요.
+    validations:
+      required: true

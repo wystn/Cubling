@@ -1,0 +1,20 @@
+{
+  "name": "cubling",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "skinview-utils": "^0.7.1",
+    "skinview3d": "^3.4.2",
+    "three": "^0.156.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.156.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

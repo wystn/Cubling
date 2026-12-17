@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Only for UI Automation (UIAutomationClient), which ships with the WPF part of the Windows desktop runtime. -->
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Cubling.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>wystn</Authors>
+    <Copyright>Copyright (c) 2026 wystn</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <!-- UseWPF drops these implicit usings; the app code relies on them. -->
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- The character page, built by web/build.mjs. -->
+  <ItemGroup>
+    <None Include="..\web\dist\**\*" LinkBase="web" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The settings window's icon. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Cubling.ico" LogicalName="Cubling.ico" />
+  </ItemGroup>
+
+  <!-- The WebView2 package always adds its WPF assembly; this app only uses WinForms. -->
+  <Target Name="DropWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>
