@@ -12,6 +12,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>Cubling.ico</ApplicationIcon>
     <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>wystn</Authors>
     <Copyright>Copyright (c) 2026 wystn</Copyright>
   </PropertyGroup>
